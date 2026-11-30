@@ -395,6 +395,7 @@
         <li><b>Mathew Brady and his studio</b>, Civil War photographs of Lincoln, Hooker, Grant, Lee, and the hospital ward. National Archives and Records Administration. <a href="https://www.archives.gov/research/military/civil-war/photos" target="_blank" rel="noopener">archives.gov/research/military/civil-war/photos</a></li>
         <li><b>Mathew Brady's Civil War photographs</b>, book from the student's personal collection.</li>
         <li><b>Civil War surgical instruments</b> (medical supplies photograph). National Archives and Records Administration. <a href="https://www.archives.gov" target="_blank" rel="noopener">archives.gov</a></li>
+        <li><b>Union drummers and buglers</b>, hand-tinted tintype, about 1861–1865 (Drums, Bugles &amp; Fifes exhibit).</li>
         <li><b>Harriet Tubman</b>, portrait by Harvey B. Lindsley, about 1871–1876. Library of Congress, Prints &amp; Photographs Division. <a href="https://www.loc.gov/item/2018645051/" target="_blank" rel="noopener">loc.gov/item/2018645051</a></li>
         <li><b>First Confederate National Flag</b>, wool, Record ID nmah_461713. Smithsonian Institution, National Museum of American History. Used for a non-commercial school project under the <a href="https://www.si.edu/Termsofuse" target="_blank" rel="noopener">Smithsonian Terms of Use</a>.</li>
         <li><b>Civil War photograph collections.</b> Library of Congress, Brady Civil War Photograph Collection. <a href="https://www.loc.gov/pictures/collection/cwp/" target="_blank" rel="noopener">loc.gov/pictures/collection/cwp</a></li>
@@ -434,6 +435,7 @@
       <ul class="sources-list">
         <li><i>Our Musical Past, Vol. 1</i>, tracks 3 and 9 (background music in the hall).</li>
         <li>"Amazing Grace," Strolling Strings of the United States Air Force Band, from <i>The Strolling Strings 50th Anniversary</i> (2004). Public domain, a work of the U.S. federal government. Wikimedia Commons.</li>
+        <li>"Reveille," bugle call by the United States Marine Drum &amp; Bugle Corps, "The Commandant's Own." Public domain. <a href="https://www.drumcorps.marines.mil/About/Music-Resources/" target="_blank" rel="noopener">drumcorps.marines.mil</a></li>
         <li>"Orchestrated Taps," "The President's Own" United States Marine Band, from <i>Ceremonial Music</i> (1992). Public domain. <a href="https://www.marineband.marines.mil/Audio-Resources/Taps" target="_blank" rel="noopener">marineband.marines.mil</a></li>
         <li>"When Johnny Comes Marching Home," Brass Quartet of the United States Navy Band. Public domain, a work of the U.S. federal government. Wikimedia Commons.</li>
         <li>"Dixie" (Daniel Decatur Emmett, 1859), AI-generated instrumental version of the melody, from Wikipedia (Wikimedia Commons). Not a historical performance.</li>
@@ -795,7 +797,8 @@
       },
       {
         slug: "instruments",
-        bed: "johnny",
+        bed: "reveille",
+        openMusic: true,
         song: { url: "./battle-hymn.mp3", title: "Battle Hymn of the Republic" },
         imageCandidates: ["./instruments.jpg", "./instruments.png"],
         audioCandidates: ["./instruments.mp3", "./instruments.m4a"],
@@ -811,7 +814,7 @@
         mediumLabel: "Songs of the era",
         medium: "\"Battle Hymn of the Republic,\" \"Dixie,\" \"Taps\"",
         description:
-          "In an age before radios, music ran the army. Drummers and buglers sounded the calls that ordered a soldier's whole day, from reveille at dawn to roll call, meals, drill, and lights out. In the smoke and noise of battle, a bugle call or a drum beat could carry orders that a shouted voice could not. Many drummers were boys in their early teens, and a few were even younger. The famous bugle call \"Taps\" was created in July 1862 at Harrison's Landing, Virginia, by Union General Daniel Butterfield and his bugler, Oliver Wilcox Norton, as a lights-out signal; today it is played at military funerals. Regimental brass bands lifted spirits in camp. Confederate soldiers marched to \"Dixie,\" while Union troops sang \"Battle Hymn of the Republic,\" whose words by Julia Ward Howe called on faith in God's justice. Press \"Play\" to hear \"Battle Hymn of the Republic\" played by a U.S. Air Force band.",
+          "In an age before radios, music ran the army. Drummers and buglers sounded the calls that ordered a soldier's whole day, from reveille at dawn to roll call, meals, drill, and lights out. In the smoke and noise of battle, a bugle call or a drum beat could carry orders that a shouted voice could not. Many drummers were boys in their early teens, and a few were even younger. The famous bugle call \"Taps\" was created in July 1862 at Harrison's Landing, Virginia, by Union General Daniel Butterfield and his bugler, Oliver Wilcox Norton, as a lights-out signal; today it is played at military funerals. Regimental brass bands lifted spirits in camp. Confederate soldiers marched to \"Dixie,\" while Union troops sang \"Battle Hymn of the Republic,\" whose words by Julia Ward Howe called on faith in God's justice. The hand-tinted tintype shows six Union musicians with their bugles, a musician's sword, and two drums painted with eagles. The bugle call playing in the background is \"Reveille,\" the call that woke the camp every morning. Press \"Play\" to hear \"Battle Hymn of the Republic\" played by a U.S. Air Force band.",
         isWeaponCase: false,
         isGlassCase: true,
         caseStyle: "instruments",
@@ -3554,6 +3557,11 @@
       if (isSongPlaying) stopSong();
       updateVoiceUIState(idx);
       updateSongButton(idx);
+      if (ex.openMusic) {
+        startOpenMusic();
+      } else if (document.getElementById("custom-voice-player").paused) {
+        stopVoiceBed();
+      }
 
       const dialog = document.getElementById("artifact-dialog");
       if (!dialog.open) {
@@ -3769,8 +3777,24 @@
       grace:  { url: "./amazing-grace.mp3", loop: true },              // Amazing Grace
       johnny: { url: "./johnny-comes-marching-home.mp3", loop: true }, // When Johnny Comes Marching Home
       taps:   { url: "./taps.mp3", loop: false },                      // Taps
-      dixie:  { url: "./dixie.mp3", loop: true }                       // Dixie
+      dixie:  { url: "./dixie.mp3", loop: true },                      // Dixie
+      reveille: { url: "./reveille.mp3", loop: true }                  // Reveille bugle call
     };
+    // Exhibits marked openMusic play their bed music as soon as the placard opens,
+    // then dip it under the voice-over when the audio guide starts.
+    const OPEN_MUSIC_VOLUME = 0.35;
+
+    function startOpenMusic() {
+      const ex = EXHIBITS[currentTourIndex];
+      const music = ex && MUSIC_LIBRARY[ex.bed];
+      if (!music) return;
+      const bed = document.getElementById("voice-bed");
+      if (!bed.src.endsWith(music.url.replace("./", ""))) bed.src = music.url;
+      bed.loop = music.loop;
+      bed.currentTime = 0;
+      bed.volume = 0;
+      bed.play().then(() => fadeVoiceBed(OPEN_MUSIC_VOLUME)).catch(() => {});
+    }
     const VOICE_BED_VOLUME = 0.06;
     const VOICE_VOLUME = 0.98;
     let voiceBedFade = null;
@@ -3795,6 +3819,10 @@
       const music = MUSIC_LIBRARY[(ex && ex.bed) || "hymn"];
       if (!music || VOICE_BED_VOLUME <= 0) return;
       const bed = document.getElementById("voice-bed");
+      if (!bed.paused && bed.src.endsWith(music.url.replace("./", ""))) {
+        fadeVoiceBed(VOICE_BED_VOLUME); // already playing from the placard opening: just dip it
+        return;
+      }
       if (!bed.src.endsWith(music.url.replace("./", ""))) bed.src = music.url;
       bed.loop = music.loop;
       bed.currentTime = 0;
