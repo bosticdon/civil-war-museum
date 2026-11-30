@@ -353,7 +353,7 @@
 
           <audio id="custom-voice-player" class="hidden"></audio>
           <audio id="song-player" class="hidden" preload="none"></audio>
-          <audio id="voice-bed" class="hidden" preload="none" loop></audio>
+          <audio id="voice-bed" class="hidden" preload="none"></audio>
         </div>
 
         <!-- Placard Footer Actions -->
@@ -425,6 +425,7 @@
       <ul class="sources-list">
         <li>Abraham Lincoln. Second Inaugural Address, March 4, 1865.</li>
         <li>Ulysses S. Grant. <i>Personal Memoirs of U. S. Grant</i>, 1885.</li>
+        <li>Abraham Lincoln. Response to a Serenade, April 10, 1865. <i>Collected Works of Abraham Lincoln</i>, vol. 8.</li>
         <li>Letter from the camp of the 5th Indiana Cavalry, Pulaski, Tennessee, May 28, 1865.</li>
         <li>Confederate envelope addressed to Spartanburg Court House, South Carolina.</li>
       </ul>
@@ -432,6 +433,10 @@
       <h3 class="font-cinzel text-sm font-bold tracking-wider text-amber-900 mt-6 mb-2 uppercase">Music</h3>
       <ul class="sources-list">
         <li><i>Our Musical Past, Vol. 1</i>, tracks 3 and 9 (background music in the hall).</li>
+        <li>"Amazing Grace," Strolling Strings of the United States Air Force Band, from <i>The Strolling Strings 50th Anniversary</i> (2004). Public domain, a work of the U.S. federal government. Wikimedia Commons.</li>
+        <li>"Orchestrated Taps," "The President's Own" United States Marine Band, from <i>Ceremonial Music</i> (1992). Public domain. <a href="https://www.marineband.marines.mil/Audio-Resources/Taps" target="_blank" rel="noopener">marineband.marines.mil</a></li>
+        <li>"When Johnny Comes Marching Home," Brass Quartet of the United States Navy Band. Public domain, a work of the U.S. federal government. Wikimedia Commons.</li>
+        <li>"Dixie" (Daniel Decatur Emmett, 1859), instrumental recording.</li>
         <li>"Battle Hymn of the Republic" (slow), Concert Band of the United States Air Forces in Europe Band, from <i>To the Colors</i> (1999). Public domain, a work of the U.S. federal government. Wikimedia Commons, from the U.S. Air Force Band's public domain music. <a href="https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/" target="_blank" rel="noopener">music.af.mil</a></li>
       </ul>
     </article>
@@ -485,6 +490,7 @@
     const EXHIBITS = [
       {
         slug: "welcome",
+        bed: "hymn",
         builtSeparately: true,
         imageCandidates: [],
         audioCandidates: ["./welcome.mp3", "./welcome.m4a"],
@@ -505,6 +511,7 @@
       },
       {
         slug: "underground-railroad",
+        bed: "grace",
         builtSeparately: true,
         ugrr: true,
         imageCandidates: ["./harriettubman%20library%20of%20congress.jpg", "./tubman.jpg"],
@@ -526,6 +533,7 @@
       },
       {
         slug: "ugrr-dorchester",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 1,
         imageCandidates: [],
         audioCandidates: ["./ugrr-dorchester.mp3"],
@@ -540,6 +548,7 @@
       },
       {
         slug: "ugrr-wilmington",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 2,
         imageCandidates: [],
         audioCandidates: ["./ugrr-wilmington.mp3"],
@@ -554,6 +563,7 @@
       },
       {
         slug: "ugrr-philadelphia",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 3,
         imageCandidates: [],
         audioCandidates: ["./ugrr-philadelphia.mp3"],
@@ -568,6 +578,7 @@
       },
       {
         slug: "ugrr-syracuse",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 4,
         imageCandidates: [],
         audioCandidates: ["./ugrr-syracuse.mp3"],
@@ -582,6 +593,7 @@
       },
       {
         slug: "ugrr-rochester",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 5,
         imageCandidates: [],
         audioCandidates: ["./ugrr-rochester.mp3"],
@@ -596,6 +608,7 @@
       },
       {
         slug: "ugrr-st-catharines",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 6,
         imageCandidates: [],
         audioCandidates: ["./ugrr-st-catharines.mp3"],
@@ -610,6 +623,7 @@
       },
       {
         slug: "ugrr-auburn",
+        bed: "grace",
         builtSeparately: true, ugrr: true, hidden: true, parent: "underground-railroad", stop: 7,
         imageCandidates: [],
         audioCandidates: ["./ugrr-auburn.mp3"],
@@ -624,6 +638,7 @@
       },
       {
         slug: "lincoln",
+        bed: "hymn",
         imageCandidates: ["./lincoln.jpg", "./lincoln.JPG", "./lincoln.jpeg", "./lincoln.png"],
         audioCandidates: ["./lincoln.mp3", "./lincoln.m4a"],
         shortTitle: "Lincoln at Antietam",
@@ -645,6 +660,7 @@
       },
       {
         slug: "hooker",
+        bed: "johnny",
         imageCandidates: ["./hooker.jpg", "./hooker.JPG", "./hooker.jpeg", "./hooker.png"],
         audioCandidates: ["./hooker.mp3", "./hooker.m4a"],
         shortTitle: "Gen. Joseph Hooker",
@@ -666,6 +682,7 @@
       },
       {
         slug: "medical-supplies",
+        bed: "taps",
         imageCandidates: ["./national%20archive%20medical%20supplies.jpg", "./medical-supplies.jpg"],
         audioCandidates: ["./medical-supplies.mp3", "./medical-supplies.m4a"],
         shortTitle: "Medical Supplies",
@@ -689,6 +706,7 @@
       },
       {
         slug: "grant",
+        bed: "johnny",
         imageCandidates: ["./grant.jpg", "./grant.JPG", "./grant.jpeg", "./grant.png"],
         audioCandidates: ["./grant.mp3", "./grant.m4a"],
         shortTitle: "Gen. Ulysses S. Grant",
@@ -710,6 +728,7 @@
       },
       {
         slug: "lee",
+        bed: "dixie",
         imageCandidates: ["./lee.jpg", "./lee.JPG", "./lee.jpeg", "./lee.png"],
         audioCandidates: ["./lee.mp3", "./lee.m4a"],
         shortTitle: "Gen. Robert E. Lee",
@@ -731,6 +750,7 @@
       },
       {
         slug: "hospital",
+        bed: "taps",
         imageCandidates: ["./hospital.jpg", "./hospital.JPG", "./hospital.jpeg", "./hospital.png"],
         audioCandidates: ["./hospital.mp3", "./hospital.m4a"],
         shortTitle: "Union Hospital Ward",
@@ -752,6 +772,7 @@
       },
       {
         slug: "envelope",
+        bed: "johnny",
         darkMat: true, // black mat + softer light so the old paper doesn't wash out
         imageCandidates: ["./war%20time%20envolope.jpg", "./war%20time%20envelope.jpg", "./envelope.jpg", "./envelope.JPG", "./envelope.jpeg", "./envelope.png"],
         audioCandidates: ["./envelope.mp3", "./envelope.m4a"],
@@ -774,6 +795,7 @@
       },
       {
         slug: "instruments",
+        bed: "johnny",
         song: { url: "./battle-hymn.mp3", title: "Battle Hymn of the Republic" },
         imageCandidates: ["./instruments.jpg", "./instruments.png"],
         audioCandidates: ["./instruments.mp3", "./instruments.m4a"],
@@ -789,7 +811,7 @@
         mediumLabel: "Songs of the era",
         medium: "\"Battle Hymn of the Republic,\" \"Dixie,\" \"Taps\"",
         description:
-          "In an age before radios, music ran the army. Drummers and buglers sounded the calls that ordered a soldier's whole day, from reveille at dawn to roll call, meals, drill, and lights out. In the smoke and noise of battle, a bugle call or a drum beat could carry orders that a shouted voice could not. Many drummers were boys in their early teens, and a few were even younger. The famous bugle call \"Taps\" was created in July 1862 at Harrison's Landing, Virginia, by Union General Daniel Butterfield and his bugler, Oliver Wilcox Norton, as a lights-out signal; today it is played at military funerals. Regimental brass bands lifted spirits in camp. Confederate soldiers marched to \"Dixie,\" while Union troops sang \"Battle Hymn of the Republic,\" whose words by Julia Ward Howe called on faith in God's justice. Press \"Play the Song\" to hear \"Battle Hymn of the Republic\" played by a U.S. Air Force band.",
+          "In an age before radios, music ran the army. Drummers and buglers sounded the calls that ordered a soldier's whole day, from reveille at dawn to roll call, meals, drill, and lights out. In the smoke and noise of battle, a bugle call or a drum beat could carry orders that a shouted voice could not. Many drummers were boys in their early teens, and a few were even younger. The famous bugle call \"Taps\" was created in July 1862 at Harrison's Landing, Virginia, by Union General Daniel Butterfield and his bugler, Oliver Wilcox Norton, as a lights-out signal; today it is played at military funerals. Regimental brass bands lifted spirits in camp. Confederate soldiers marched to \"Dixie,\" while Union troops sang \"Battle Hymn of the Republic,\" whose words by Julia Ward Howe called on faith in God's justice. Press \"Play\" to hear \"Battle Hymn of the Republic\" played by a U.S. Air Force band.",
         isWeaponCase: false,
         isGlassCase: true,
         caseStyle: "instruments",
@@ -798,6 +820,8 @@
       },
       {
         slug: "letter",
+        bed: "taps",
+        song: { url: "./taps.mp3", title: "Taps" },
         darkMat: true, // black mat + softer light so the old paper doesn't wash out
         imageCandidates: ["./War%20time%20letter.jpg", "./war%20time%20letter.jpg", "./letter.jpg", "./letter.JPG", "./letter.jpeg", "./letter.png"],
         audioCandidates: ["./letter.mp3", "./letter.m4a"],
@@ -820,6 +844,7 @@
       },
       {
         slug: "henry-rifle",
+        bed: "johnny",
         imageCandidates: ["./henry-rifle.jpg", "./henry-rifle.JPG", "./henry-rifle.jpeg", "./henry-rifle.png"],
         audioCandidates: ["./henry-rifle.mp3", "./henry-rifle.m4a"],
         shortTitle: "Henry Rifle (North)",
@@ -842,6 +867,7 @@
       },
       {
         slug: "enfield-rifle",
+        bed: "dixie",
         imageCandidates: ["./enfield-rifle-dark.jpg", "./enfield%20rifle.jpg", "./enfield-rifle.jpg", "./enfield-rifle.JPG", "./enfield-rifle.jpeg", "./enfield-rifle.png"],
         audioCandidates: ["./enfield-rifle.mp3", "./enfield-rifle.m4a"],
         shortTitle: "Enfield Rifle (South)",
@@ -865,6 +891,7 @@
       },
       {
         slug: "flag-us34",
+        bed: "hymn",
         isFlag: true,
         flagType: "us34",
         imageCandidates: [],
@@ -887,6 +914,8 @@
       },
       {
         slug: "flag-csa-first",
+        bed: "dixie",
+        song: { url: "./dixie.mp3", title: "Dixie" },
         isFlag: true,
         flagType: "csa7",
         imageCandidates: ["./NMAH-2004-19157-08.jpg"],
@@ -903,12 +932,13 @@
         mediumLabel: "Bars",
         medium: "Three wide bars: red, white, red",
         description:
-          "The Confederacy's first national flag was nicknamed the \"Stars and Bars.\" It began with seven stars, one for each of the first seven states to secede, and grew to thirteen stars as more states joined the Confederacy. Flags were made with different numbers of stars as more states joined. This hall shows a 7-star version by the exhibition sign and a 13-star version over the entrance, and the original wool flag in the photograph, from the Smithsonian's National Museum of American History, has eight. The flag was deliberately similar to the U.S. flag, and that became a problem: in the smoke of battle, soldiers had trouble telling it apart from the Stars and Stripes. At the First Battle of Bull Run (First Manassas) in 1861, the confusion led to troops firing on their own men. Many Southerners also disliked how much it resembled the flag of the nation they were fighting. Confederate armies began carrying a separate battle flag, and in 1863 the Stars and Bars was replaced. HOW TO TELL IT APART: three wide bars instead of thirteen stripes, and its stars sit in a circle.",
+          "The Confederacy's first national flag was nicknamed the \"Stars and Bars.\" It began with seven stars, one for each of the first seven states to secede, and grew to thirteen stars as more states joined the Confederacy. Flags were made with different numbers of stars as more states joined. This hall shows a 7-star version by the exhibition sign and a 13-star version over the entrance, and the original wool flag in the photograph, from the Smithsonian's National Museum of American History, has eight. The flag was deliberately similar to the U.S. flag, and that became a problem: in the smoke of battle, soldiers had trouble telling it apart from the Stars and Stripes. At the First Battle of Bull Run (First Manassas) in 1861, the confusion led to troops firing on their own men. Many Southerners also disliked how much it resembled the flag of the nation they were fighting. Confederate armies began carrying a separate battle flag, and in 1863 the Stars and Bars was replaced. The Confederacy's unofficial anthem was \"Dixie,\" written in 1859 by Daniel Decatur Emmett and first performed on a New York stage. Surprisingly, Abraham Lincoln loved the tune. On April 10, 1865, the day after Lee's surrender, a cheering crowd gathered at the White House, and Lincoln told them: \"I have always thought 'Dixie' one of the best tunes I have ever heard. Our adversaries over the way attempted to appropriate it, but I insisted yesterday that we fairly captured it. I presented the question to the Attorney General, and he gave it as his legal opinion that it is our lawful prize.\" Then he asked the band to play \"Dixie,\" followed by \"Yankee Doodle.\" It was a gesture of reconciliation, a way of telling the South it was part of the nation again. Press \"Play\" to hear \"Dixie.\" HOW TO TELL IT APART: three wide bars instead of thirteen stripes, and its stars sit in a circle.",
         hangsOn: "flagpole beside the exhibition sign",
         view: { x: 3.0, z: -24.6, yaw: -0.35, pitch: 0.2 }
       },
       {
         slug: "flag-us35",
+        bed: "hymn",
         isFlag: true,
         flagType: "us35",
         imageCandidates: [],
@@ -931,6 +961,8 @@
       },
       {
         slug: "flag-csa-second",
+        bed: "dixie",
+        song: { url: "./dixie.mp3", title: "Dixie" },
         isFlag: true,
         flagType: "csa2",
         imageCandidates: ["./stainlessbanner.jpg"],
@@ -953,6 +985,8 @@
       },
       {
         slug: "flag-csa-third",
+        bed: "dixie",
+        song: { url: "./dixie.mp3", title: "Dixie" },
         isFlag: true,
         flagType: "csa3",
         imageCandidates: [],
@@ -976,6 +1010,7 @@
       },
       {
         slug: "america-heals",
+        bed: "hymn",
         song: { url: "./battle-hymn.mp3", title: "Battle Hymn of the Republic" },
         builtSeparately: true,
         heal: "main",
@@ -993,11 +1028,12 @@
         mediumLabel: "Length",
         medium: "About 700 words, one of the shortest inaugural addresses ever given",
         description:
-          "With the war almost won, many people expected President Lincoln to celebrate. Instead, his second inaugural speech sounded more like a sermon. He reminded the nation that both sides \"read the same Bible and pray to the same God,\" and he spoke humbly about God's purposes in the war. Then he closed with words that pointed the country toward healing instead of revenge: \"With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in, to bind up the nation's wounds, to care for him who shall have borne the battle and for his widow and his orphan, to do all which may achieve and cherish a just and lasting peace among ourselves and with all nations.\" Lincoln did not live to lead that healing. Forty-one days later, on April 14, 1865, he was shot at Ford's Theatre, and he died the next morning. The plaques below show three steps the nation took in 1865 as it began to heal. Press \"Play the Song\" to hear \"Battle Hymn of the Republic,\" the Union's great hymn of faith, played by a U.S. Air Force band.",
+          "With the war almost won, many people expected President Lincoln to celebrate. Instead, his second inaugural speech sounded more like a sermon. He reminded the nation that both sides \"read the same Bible and pray to the same God,\" and he spoke humbly about God's purposes in the war. Then he closed with words that pointed the country toward healing instead of revenge: \"With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in, to bind up the nation's wounds, to care for him who shall have borne the battle and for his widow and his orphan, to do all which may achieve and cherish a just and lasting peace among ourselves and with all nations.\" Lincoln did not live to lead that healing. Forty-one days later, on April 14, 1865, he was shot at Ford's Theatre, and he died the next morning. The plaques below show three steps the nation took in 1865 as it began to heal. Press \"Play\" to hear \"Battle Hymn of the Republic,\" the Union's great hymn of faith, played by a U.S. Air Force band.",
         view: { x: -2.6, z: -26.5, yaw: Math.PI / 2, pitch: 0.16 }
       },
       {
         slug: "freedmens-bureau",
+        bed: "grace",
         builtSeparately: true, heal: "plaque", hidden: true, parent: "america-heals",
         imageCandidates: [],
         audioCandidates: ["./freedmens-bureau.mp3"],
@@ -1012,6 +1048,7 @@
       },
       {
         slug: "appomattox",
+        bed: "johnny",
         builtSeparately: true, heal: "plaque", hidden: true, parent: "america-heals",
         imageCandidates: [],
         audioCandidates: ["./appomattox.mp3"],
@@ -1026,6 +1063,7 @@
       },
       {
         slug: "thirteenth-amendment",
+        bed: "grace",
         builtSeparately: true, heal: "plaque", hidden: true, parent: "america-heals",
         imageCandidates: [],
         audioCandidates: ["./thirteenth-amendment.mp3"],
@@ -3680,7 +3718,7 @@
       const ex = EXHIBITS[idx];
       btn.classList.toggle("hidden", !(ex && ex.song));
       if (ex && ex.song && !isSongPlaying) {
-        document.getElementById("song-label").textContent = "Play the Song";
+        document.getElementById("song-label").textContent = `Play \u201C${ex.song.title}\u201D`;
         document.getElementById("song-icon").innerHTML = "&#9835;";
       }
     }
@@ -3710,7 +3748,7 @@
       document.getElementById("song-label").textContent = "Loading\u2026";
       player.play().then(() => {
         isSongPlaying = true;
-        document.getElementById("song-label").textContent = "Stop the Song";
+        document.getElementById("song-label").textContent = `Stop \u201C${ex.song.title}\u201D`;
         document.getElementById("song-icon").innerHTML = "&#9209;";
       }).catch(() => {
         updateSongButton(currentTourIndex);
@@ -3723,7 +3761,15 @@
      * The hymn plays quietly (and loops) while a recording plays, then fades out.
      * Change VOICE_BED_VOLUME to make it louder or softer (0.0 = off, 1.0 = full).
      */
-    const VOICE_BED_URL = "./battle-hymn.mp3";
+    // Each exhibit picks its background music with its "bed" setting (see EXHIBITS).
+    // loop: true repeats the piece under long recordings; false plays it once and fades.
+    const MUSIC_LIBRARY = {
+      hymn:   { url: "./battle-hymn.mp3", loop: true },                // Battle Hymn of the Republic
+      grace:  { url: "./amazing-grace.mp3", loop: true },              // Amazing Grace
+      johnny: { url: "./johnny-comes-marching-home.mp3", loop: true }, // When Johnny Comes Marching Home
+      taps:   { url: "./taps.mp3", loop: false },                      // Taps
+      dixie:  { url: "./dixie.mp3", loop: true }                       // Dixie
+    };
     const VOICE_BED_VOLUME = 0.02;
     let voiceBedFade = null;
 
@@ -3743,9 +3789,12 @@
     }
 
     function startVoiceBed() {
-      if (!VOICE_BED_URL || VOICE_BED_VOLUME <= 0) return;
+      const ex = EXHIBITS[currentTourIndex];
+      const music = MUSIC_LIBRARY[(ex && ex.bed) || "hymn"];
+      if (!music || VOICE_BED_VOLUME <= 0) return;
       const bed = document.getElementById("voice-bed");
-      if (!bed.src.endsWith(VOICE_BED_URL.replace("./", ""))) bed.src = VOICE_BED_URL;
+      if (!bed.src.endsWith(music.url.replace("./", ""))) bed.src = music.url;
+      bed.loop = music.loop;
       bed.currentTime = 0;
       bed.volume = 0;
       bed.play().then(() => fadeVoiceBed(VOICE_BED_VOLUME)).catch(() => {});
