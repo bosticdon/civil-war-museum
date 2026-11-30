@@ -353,6 +353,7 @@
 
           <audio id="custom-voice-player" class="hidden"></audio>
           <audio id="song-player" class="hidden" preload="none"></audio>
+          <audio id="voice-bed" class="hidden" preload="none" loop></audio>
         </div>
 
         <!-- Placard Footer Actions -->
@@ -3644,7 +3645,10 @@
         player.src = hostedURL;
         player.onended = () => stopAudioGuide();
         player.onerror = () => stopAudioGuide();
-        player.play().then(() => setSpeakingUI("Stop Audio Guide")).catch(() => {
+        player.play().then(() => {
+          setSpeakingUI("Stop Audio Guide");
+          startVoiceBed();
+        }).catch(() => {
           showToast("Unable to play the voice-over file.");
         });
         return;
@@ -3714,7 +3718,47 @@
       });
     }
 
+    /**
+     * Soft background music under recorded voice-overs.
+     * The hymn plays quietly (and loops) while a recording plays, then fades out.
+     * Change VOICE_BED_VOLUME to make it louder or softer (0.0 = off, 1.0 = full).
+     */
+    const VOICE_BED_URL = "./battle-hymn.mp3";
+    const VOICE_BED_VOLUME = 0.12;
+    let voiceBedFade = null;
+
+    function fadeVoiceBed(target, onDone) {
+      const bed = document.getElementById("voice-bed");
+      clearInterval(voiceBedFade);
+      voiceBedFade = setInterval(() => {
+        const step = 0.01;
+        if (Math.abs(bed.volume - target) <= step) {
+          bed.volume = target;
+          clearInterval(voiceBedFade);
+          if (onDone) onDone();
+        } else {
+          bed.volume = Math.max(0, Math.min(1, bed.volume + (bed.volume < target ? step : -step)));
+        }
+      }, 50);
+    }
+
+    function startVoiceBed() {
+      if (!VOICE_BED_URL || VOICE_BED_VOLUME <= 0) return;
+      const bed = document.getElementById("voice-bed");
+      if (!bed.src.endsWith(VOICE_BED_URL.replace("./", ""))) bed.src = VOICE_BED_URL;
+      bed.currentTime = 0;
+      bed.volume = 0;
+      bed.play().then(() => fadeVoiceBed(VOICE_BED_VOLUME)).catch(() => {});
+    }
+
+    function stopVoiceBed() {
+      const bed = document.getElementById("voice-bed");
+      if (!bed || bed.paused) return;
+      fadeVoiceBed(0, () => bed.pause());
+    }
+
     function stopAudioGuide() {
+      stopVoiceBed();
       const player = document.getElementById("custom-voice-player");
       if (player) {
         player.pause();
